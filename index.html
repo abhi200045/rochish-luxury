@@ -1,0 +1,432 @@
+<index.html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCHISH | Luxury Fine Jewellery</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        /* Base Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #fcfbf9; color: #111; overflow-x: hidden; }
+        
+        /* Top Announcement Bar */
+        .top-bar { background-color: #111; color: #d4af37; text-align: center; padding: 10px 0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 300; }
+        
+        /* HEADER MAIN BLOCK */
+        header { 
+            background-color: rgba(252, 251, 249, 0.98); 
+            border-bottom: 1px solid #eae5df; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            display: flex; 
+            flex-direction: column;
+            padding: 15px 40px 0 40px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding-bottom: 15px;
+        }
+
+        /* Left Side: Logo & Search Bar together */
+        .left-header-section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex: 2;
+        }
+        
+        /* Mobile Menu Button - Initially Hidden on Desktop */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .hamburger-icon {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .hamburger-icon span {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background-color: #111;
+        }
+
+        .logo-container a { 
+            font-family: 'Cinzel', serif; 
+            font-size: 28px; 
+            letter-spacing: 6px; 
+            font-weight: 600; 
+            text-decoration: none; 
+            color: #111; 
+        }
+
+        /* Search Bar Layout */
+        .search-container {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+            padding: 3px 0;
+        }
+        .search-box {
+            border: none;
+            background: transparent;
+            padding: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            width: 180px;
+            outline: none;
+            transition: width 0.4s;
+        }
+        .search-box:focus { width: 240px; }
+
+        /* Right Side: Symbols (Account, Wishlist, Cart) */
+        .right-header-symbols {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 30px;
+            flex: 1;
+        }
+        .symbol-link {
+            text-decoration: none;
+            color: #111;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .symbol-link:hover { color: #b59410; }
+        .symbol-link .material-icons { font-size: 22px; }
+
+        /* Desktop Navigation: Below Header Logo/Search for jewelry */
+        .desktop-nav-container {
+            width: 100%;
+            border-top: 1px solid #f4eee7;
+            display: flex;
+            justify-content: center;
+        }
+        .nav-links { 
+            display: flex; 
+            list-style: none; 
+            gap: 45px; 
+        }
+        .nav-links > li { position: relative; padding: 15px 0; }
+        .nav-links > li > a { 
+            text-decoration: none; 
+            color: #111; 
+            font-size: 12px; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            font-weight: 500;
+        }
+        .nav-links > li:hover > a { color: #b59410; }
+
+        /* Premium Dropdown Box for Desktop */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #fff;
+            border: 1px solid #eae5df;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.05);
+            padding: 20px 30px;
+            min-width: 220px;
+            list-style: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .nav-links > li:hover .dropdown { opacity: 1; visibility: visible; }
+        .dropdown li { margin-bottom: 12px; }
+        .dropdown li a { text-decoration: none; color: #555; font-size: 12px; letter-spacing: 1px; display: block; transition: color 0.2s; }
+        .dropdown li a:hover { color: #111; padding-left: 5px; }
+        
+        /* MOBILE SIDE NAVIGATION DRAWER (Slide Menu) */
+        .mobile-side-drawer {
+            position: fixed;
+            top: 0;
+            left: -350px;
+            width: 320px;
+            height: 100vh;
+            background-color: #fff;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 40px 30px;
+        }
+        .mobile-side-drawer.open { left: 0; }
+        .close-drawer-btn { background: none; border: none; font-size: 24px; cursor: pointer; float: right; color: #777; margin-bottom: 30px; }
+        
+        .mobile-drawer-links { list-style: none; clear: both; margin-top: 5px; }
+        .mobile-drawer-links > li { margin-bottom: 25px; }
+        .mobile-drawer-links > li > a { text-decoration: none; color: #111; font-family: 'Cinzel', serif; font-size: 18px; letter-spacing: 1.5px; font-weight: 500; }
+        .mobile-sub-menu { list-style: none; padding-left: 15px; margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+        .mobile-sub-menu li a { text-decoration: none; font-size: 13px; color: #555; letter-spacing: 1px; }
+
+        /* Dark Overlay Background for Mobile Menu */
+        .drawer-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0,0,0,0.4); z-index: 1999; display: none; }
+        .drawer-overlay.show { display: block; }
+
+        /* Hero Section */
+        .hero { position: relative; height: 75vh; background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; }
+        .hero h1 { font-family: 'Cinzel', serif; font-size: 52px; letter-spacing: 6px; margin-bottom: 20px; font-weight: 400; }
+        .hero p { font-size: 15px; letter-spacing: 4px; margin-bottom: 35px; text-transform: uppercase; color: #f0e6d2; font-weight: 200; }
+        .cta-btn { background-color: transparent; color: #fff; border: 1px solid #fff; padding: 14px 40px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.4s; }
+        .cta-btn:hover { background-color: #fff; color: #111; }
+
+        /* Curated Edit Section */
+        .section-title { text-align: center; font-family: 'Cinzel', serif; font-size: 26px; letter-spacing: 4px; margin: 80px 0 40px 0; text-transform: uppercase; font-weight: 400; }
+        .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; padding: 0 60px 80px 60px; }
+        .category-card { position: relative; height: 500px; overflow: hidden; background-color: #eae5df; }
+        .category-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+        .category-card:hover img { transform: scale(1.04); }
+        .category-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px; background: linear-gradient(transparent, rgba(0,0,0,0.6)); color: #fff; }
+        .category-overlay h3 { font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: 2px; margin-bottom: 8px; font-weight: 400; }
+        .category-overlay p { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #d4af37; }
+
+        /* Brand Philosophy Block */
+        .philosophy-section { background-color: #111; color: #fff; text-align: center; padding: 100px 40px; }
+        .philosophy-content { max-width: 800px; margin: 0 auto; }
+        .philosophy-section h2 { font-family: 'Cinzel', serif; font-size: 24px; letter-spacing: 4px; color: #d4af37; margin-bottom: 25px; font-weight: 400; }
+        .philosophy-section p { font-size: 15px; line-height: 2; letter-spacing: 1px; font-weight: 200; color: #cccccc; }
+
+        /* Footer */
+        footer { background-color: #f4eee7; padding: 80px 60px 40px 60px; border-top: 1px solid #eae5df; font-size: 13px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 50px; margin-bottom: 60px; }
+        .footer-col h4 { font-family: 'Cinzel', serif; letter-spacing: 2px; margin-bottom: 20px; text-transform: uppercase; font-weight: 500; font-size: 14px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { text-decoration: none; color: #555; transition: color 0.3s; font-weight: 300; }
+        .footer-col ul li a:hover { color: #111; }
+        .copyright { text-align: center; border-top: 1px solid #eae5df; padding-top: 30px; font-size: 11px; color: #777; letter-spacing: 1px; font-weight: 300; }
+
+        /* RESPONSIVE DESIGN (MOBILE & TABLET MODE SETUP) */
+        @media (max-width: 992px) {
+            header { padding: 15px 20px; }
+            .left-header-section { gap: 15px; }
+            .mobile-menu-btn { display: block; } /* मोबाईलमध्ये थ्री-लाईन मेनू चालू होणार */
+            .search-box { width: 120px; }
+            .search-box:focus { width: 150px; }
+            .logo-container a { font-size: 22px; letter-spacing: 4px; }
+            .desktop-nav-container { display: none; } /* मोबाईल मोडमध्ये खालचा मेनू लपणार */
+            .right-header-symbols { gap: 15px; }
+            /* मोबाईलमध्ये आयकॉन्सचे फक्त सिम्बॉल्स दिसतील, नाव लपणार */
+            .symbol-link span { font-size: 24px; }
+            .symbol-text { display: none; } 
+            .categories-grid { padding: 0 20px 40px 20px; }
+            .hero h1 { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        Complimentary Insured Shipping Across India | Schedule A Virtual Appointment
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div class="left-header-section">
+                <button class="mobile-menu-btn" id="menuBtn">
+                    <div class="hamburger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </button>
+                <div class="logo-container">
+                    <a href="#">ROCHISH</a>
+                </div>
+                <div class="search-container">
+                    <span class="material-icons" style="font-size: 18px; color: #555;">search</span>
+                    <input type="text" class="search-box" placeholder="Search...">
+                </div>
+            </div>
+            
+            <div class="right-header-symbols">
+                <a href="#" class="symbol-link">
+                    <span class="material-icons">person</span>
+                    <span class="symbol-text">Account</span>
+                </a>
+                <a href="#" class="symbol-link">
+                    <span class="material-icons">favorite_border</span>
+                    <span class="symbol-text">Wishlist</span>
+                </a>
+                <a href="#" class="symbol-link">
+                    <span class="material-icons">shopping_bag</span>
+                    <span class="symbol-text">Cart (0)</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="desktop-nav-container">
+            <ul class="nav-links">
+                <li>
+                    <a href="#">Rings</a>
+                    <ul class="dropdown">
+                        <li><a href="#">Solitaire Rings</a></li>
+                        <li><a href="#">Diamond Rings</a></li>
+                        <li><a href="#">Gold Bands</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Earrings</a>
+                    <ul class="dropdown">
+                        <li><a href="#">Studs</a></li>
+                        <li><a href="#">Hoops</a></li>
+                        <li><a href="#">Jhumkas</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Collections</a>
+                    <ul class="dropdown">
+                        <li><a href="#">The Royal Shine</a></li>
+                        <li><a href="#">Minimalist Tej</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Our Story</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="drawer-overlay" id="menuOverlay"></div>
+    <div class="mobile-side-drawer" id="sideDrawer">
+        <button class="close-drawer-btn" id="closeBtn">✕</button>
+        <ul class="mobile-drawer-links">
+            <li>
+                <a href="#">Rings</a>
+                <ul class="mobile-sub-menu">
+                    <li><a href="#">Solitaire Rings</a></li>
+                    <li><a href="#">Diamond Rings</a></li>
+                    <li><a href="#">Gold Bands</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">Earrings</a>
+                <ul class="mobile-sub-menu">
+                    <li><a href="#">Studs</a></li>
+                    <li><a href="#">Hoops</a></li>
+                    <li><a href="#">Jhumkas</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Our Story</a></li>
+        </ul>
+    </div>
+
+    <section class="hero">
+        <h1>THE SOLITAIRE EDIT</h1>
+        <p>Elegance that Reflects Your Inner Light</p>
+        <button class="cta-btn">Explore Masterpieces</button>
+    </section>
+
+    <h2 class="section-title">The Curated Edit</h2>
+    <section class="categories-grid">
+        <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b357e?q=80&w=2070&auto=format&fit=crop" alt="Rings">
+            <div class="category-overlay">
+                <h3>Fine Rings</h3>
+                <p>Shop Solitaires & Gold Bands</p>
+            </div>
+        </div>
+        <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1974&auto=format&fit=crop" alt="Necklaces">
+            <div class="category-overlay">
+                <h3>Necklaces</h3>
+                <p>Crafted Heritage Chains</p>
+            </div>
+        </div>
+        <div class="category-card">
+            <img src="https://images.unsplash.com/photo-1635767790028-355f74329936?q=80&w=2001&auto=format&fit=crop" alt="Earrings">
+            <div class="category-overlay">
+                <h3>Earrings</h3>
+                <p>Minimalist & Modern Tej</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="philosophy-section">
+        <div class="philosophy-content">
+            <h2>THE ROCHISH LEGACY</h2>
+            <p>ज्याप्रमाणे 'रोचिश' म्हणजे शुद्ध प्रकाश, त्याचप्रमाणे आमचा प्रत्येक दागिना तुमच्या आयुष्यातील सोनेरी क्षणांना अधिक प्रज्वलित करतो. IGI, GIA आणि BIS Hallmark च्या सर्वोच्च शुद्धतेसह, आम्ही फक्त दागिने घडवत नाही, तर पिढ्यान्पिढ्या टिकणारा वारसा निर्माण करतो.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>The Brand</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Craftsmanship</a></li>
+                    <li><a href="#">Boutique Locations</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Concierge</h4>
+                <ul>
+                    <li><a href="#">Book an Appointment</a></li>
+                    <li><a href="#">Virtual Video Call</a></li>
+                    <li><a href="#">Lifetime Buyback</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Trust</h4>
+                <ul>
+                    <li><a href="#">BIS Hallmark Info</a></li>
+                    <li><a href="#">GIA Certification</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 ROCHISH Luxury Jewellery. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        // Drawer open functions (Mobile Mode)
+        menuBtn.addEventListener('click', () => {
+            sideDrawer.classList.add('open');
+            menuOverlay.classList.add('show');
+        });
+
+        // Drawer close functions
+        const closeMenu = () => {
+            sideDrawer.classList.remove('open');
+            menuOverlay.classList.remove('show');
+        };
+
+        closeBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+    </script>
+
+</body>
+</html>
